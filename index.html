@@ -35,7 +35,8 @@
   form button:hover{background:#6e0b1a}
   .close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--blue);cursor:pointer}
   input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6d9be8;outline-offset:2px}
-  footer{background:var(--blue);height:28px}
+  footer{background:var(--blue);color:#fff;text-align:center;padding:18px 20px;font-size:.95rem;line-height:1.7}
+  footer a{color:#fff}
 </style>
 </head>
 <body>
@@ -75,7 +76,11 @@
 
   <button type="button" class="open" onclick="document.getElementById('contact').showModal()">Click here to contact BGA Global</button>
 </main>
-<footer></footer>
+<footer>
+  <strong>BGA Global LLC</strong><br>
+  326 W New Haven Ave., Melbourne, FL 32901<br>
+  <a href="tel:+13217233211">321-723-3211</a>
+</footer>
 
 <dialog id="contact" aria-labelledby="ct">
   <button type="button" class="close" aria-label="Close" onclick="this.parentNode.close()">&times;</button>
