@@ -23,14 +23,19 @@
   svg{width:84px;height:84px;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   svg .r{stroke:var(--red)}
   figcaption{margin-top:10px;color:var(--blue);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
-  form{display:flex;gap:8px;width:100%;max-width:460px}
-  label{display:block;color:var(--blue);font-weight:700;margin-bottom:10px}
-  input[type=email]{flex:1;min-width:0;padding:14px 16px;font:inherit;border:2px solid var(--blue);border-radius:4px;background:#fff}
-  button{padding:14px 20px;font:inherit;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:4px;cursor:pointer}
-  button:hover{background:#6e0b1a}
-  input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6d9be8;outline-offset:2px}
-  footer{background:var(--blue);color:#fff;text-align:center;padding:20px;font-size:.95rem}
-  footer a{color:#fff;font-weight:700}
+  .open{padding:0;border:0;background:none;font:inherit;font-size:1.15rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .open:hover{color:var(--blue)}
+  dialog{margin:auto;width:calc(100% - 32px);max-width:440px;max-height:calc(100vh - 32px);padding:28px;border:0;border-top:8px solid var(--blue);border-radius:6px;background:#fff;color:var(--ink)}
+  dialog::backdrop{background:rgba(12,42,91,.75)}
+  h2{color:var(--blue);font-size:1.4rem;margin-bottom:16px}
+  label{display:block;color:var(--blue);font-weight:700;margin:12px 0 4px}
+  input,textarea{width:100%;padding:11px 12px;font:inherit;border:2px solid var(--blue);border-radius:4px}
+  textarea{resize:vertical}
+  form button{width:100%;margin-top:18px;padding:14px;font:inherit;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:4px;cursor:pointer}
+  form button:hover{background:#6e0b1a}
+  .close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--blue);cursor:pointer}
+  input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6d9be8;outline-offset:2px}
+  footer{background:var(--blue);height:28px}
 </style>
 </head>
 <body>
@@ -68,17 +73,24 @@
     </figure>
   </div>
 
-  <!-- The form sends each request to this address through FormSubmit -->
-  <label for="email">Get information</label>
-  <form action="https://formsubmit.co/info@bgaglobal.org" method="POST">
-    <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required>
-    <input type="hidden" name="_subject" value="BGA Global information request">
+  <button type="button" class="open" onclick="document.getElementById('contact').showModal()">Click here to contact BGA Global</button>
+</main>
+<footer></footer>
+
+<dialog id="contact" aria-labelledby="ct">
+  <button type="button" class="close" aria-label="Close" onclick="this.parentNode.close()">&times;</button>
+  <h2 id="ct">Contact BGA Global</h2>
+  <form action="https://formsubmit.co/zsultana@bgaglobal.org" method="POST">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" autocomplete="tel">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+    <input type="hidden" name="_subject" value="BGA Global website inquiry">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <button type="submit">Send</button>
   </form>
-</main>
-<footer>
-  Contact us at <a href="mailto:info@bgaglobal.org">info@bgaglobal.org</a>
-</footer>
+</dialog>
 </body>
 </html>
